@@ -1,5 +1,5 @@
 name: 'GHA Cache Guard'
-description: 'Audit GitHub Actions 10 GB cache usage, detect key explosions & zombie caches, score LRU eviction risk, and safely prune unprotected stale caches.'
+description: 'Audit GitHub Actions cache usage, detect key explosions & zombies, score LRU risk, and safely prune stale caches.'
 author: '19129211410'
 branding:
   icon: 'shield'
