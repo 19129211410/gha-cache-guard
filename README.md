@@ -1,3 +1,5 @@
+English | [简体中文](./README.zh-CN.md)
+
 # gha-cache-guard
 
 **Stop GitHub Actions 10 GB cache LRU thrashing before it silently doubles your CI times.**
