@@ -1,0 +1,120 @@
+name: 'GHA Cache Guard'
+description: 'Audit GitHub Actions 10 GB cache usage, detect key explosions & zombie caches, score LRU eviction risk, and safely prune unprotected stale caches.'
+author: '19129211410'
+branding:
+  icon: 'shield'
+  color: 'blue'
+
+inputs:
+  github-token:
+    description: 'GitHub token with actions:read permission (and actions:write when prune is true).'
+    required: false
+    default: ${{ github.token }}
+  repo:
+    description: 'Target repository in owner/repo format.'
+    required: false
+    default: ${{ github.repository }}
+  quota-gb:
+    description: 'Repository cache quota in GB.'
+    required: false
+    default: '10'
+  zombie-hours:
+    description: 'Minimum age in hours before a never-reused cache is classified as a zombie.'
+    required: false
+    default: '24'
+  protect-refs:
+    description: 'Comma-separated refs or glob patterns that must never be pruned.'
+    required: false
+    default: 'refs/heads/main,refs/heads/master'
+  prune:
+    description: 'Set to "true" to permanently delete eligible non-protected zombie caches (defaults to safe dry-run).'
+    required: false
+    default: 'false'
+  max-delete:
+    description: 'Optional maximum number of zombie caches to select or delete in one run.'
+    required: false
+    default: ''
+  fail-over-pct:
+    description: 'Optional quota percentage threshold above which the step exits with code 2.'
+    required: false
+    default: ''
+  write-step-summary:
+    description: 'Append the Markdown audit report to $GITHUB_STEP_SUMMARY.'
+    required: false
+    default: 'true'
+  format:
+    description: 'Stdout report format: text, json, or markdown.'
+    required: false
+    default: 'text'
+  fixture:
+    description: 'Optional path to a JSON cache fixture for offline testing without GitHub API calls.'
+    required: false
+    default: ''
+
+outputs:
+  usage-bytes:
+    description: 'Total active cache usage in bytes.'
+    value: ${{ steps.guard.outputs.usage-bytes }}
+  quota-pct:
+    description: 'Cache quota utilization percentage.'
+    value: ${{ steps.guard.outputs.quota-pct }}
+  risk-level:
+    description: 'LRU eviction risk level (LOW, MEDIUM, HIGH, CRITICAL).'
+    value: ${{ steps.guard.outputs.risk-level }}
+  zombie-count:
+    description: 'Total number of detected zombie caches.'
+    value: ${{ steps.guard.outputs.zombie-count }}
+  reclaimable-bytes:
+    description: 'Bytes safely reclaimable from non-protected zombie caches.'
+    value: ${{ steps.guard.outputs.reclaimable-bytes }}
+  pruned-count:
+    description: 'Number of caches permanently deleted (0 in dry-run mode).'
+    value: ${{ steps.guard.outputs.pruned-count }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run gha-cache-guard
+      id: guard
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        INPUT_REPO: ${{ inputs.repo }}
+        INPUT_QUOTA_GB: ${{ inputs.quota-gb }}
+        INPUT_ZOMBIE_HOURS: ${{ inputs.zombie-hours }}
+        INPUT_PROTECT_REFS: ${{ inputs.protect-refs }}
+        INPUT_PRUNE: ${{ inputs.prune }}
+        INPUT_MAX_DELETE: ${{ inputs.max-delete }}
+        INPUT_FAIL_OVER_PCT: ${{ inputs.fail-over-pct }}
+        INPUT_WRITE_STEP_SUMMARY: ${{ inputs.write-step-summary }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_FIXTURE: ${{ inputs.fixture }}
+      run: |
+        set -euo pipefail
+        args=(
+          "--quota-gb" "${INPUT_QUOTA_GB}"
+          "--zombie-hours" "${INPUT_ZOMBIE_HOURS}"
+          "--protect-refs" "${INPUT_PROTECT_REFS}"
+          "--format" "${INPUT_FORMAT}"
+          "--github-output"
+        )
+        if [ -n "${INPUT_FIXTURE}" ]; then
+          args+=("--fixture" "${INPUT_FIXTURE}")
+        elif [ -n "${INPUT_REPO}" ]; then
+          args+=("--repo" "${INPUT_REPO}")
+        fi
+        if [ "${INPUT_PRUNE}" = "true" ]; then
+          args+=("--prune")
+        else
+          args+=("--prune-dry-run")
+        fi
+        if [ -n "${INPUT_MAX_DELETE}" ]; then
+          args+=("--max-delete" "${INPUT_MAX_DELETE}")
+        fi
+        if [ -n "${INPUT_FAIL_OVER_PCT}" ]; then
+          args+=("--fail-over-pct" "${INPUT_FAIL_OVER_PCT}")
+        fi
+        if [ "${INPUT_WRITE_STEP_SUMMARY}" = "true" ]; then
+          args+=("--step-summary")
+        fi
+        node "${GITHUB_ACTION_PATH}/bin/gha-cache-guard.mjs" "${args[@]}"

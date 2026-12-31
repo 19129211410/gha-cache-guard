@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: ['main']
+  pull_request:
+    branches: ['main']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node-version: [20, 22, 24]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run unit and CLI tests
+        run: node --test
+
+      - name: CLI smoke tests (offline fixture)
+        run: |
+          node ./bin/gha-cache-guard.mjs --fixture ./tests/fixtures/sample-caches.json --format text
+          node ./bin/gha-cache-guard.mjs --fixture ./tests/fixtures/sample-caches.json --format markdown
+          node ./bin/gha-cache-guard.mjs --fixture ./tests/fixtures/sample-caches.json --format json > /dev/null
+          set +e
+          node ./bin/gha-cache-guard.mjs --fixture ./tests/fixtures/sample-caches.json --fail-over-pct 80 > /dev/null
+          status=$?
+          set -e
+          if [ "$status" -ne 2 ]; then
+            echo "Expected exit code 2 for --fail-over-pct 80, got $status"
+            exit 1
+          fi

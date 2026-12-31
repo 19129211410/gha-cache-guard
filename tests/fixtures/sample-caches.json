@@ -1,0 +1,156 @@
+{
+  "repo": "acme/web-monorepo",
+  "generated_at": "2026-03-15T12:00:00Z",
+  "usage": {
+    "full_name": "acme/web-monorepo",
+    "active_caches_size_in_bytes": 9835642880,
+    "active_caches_count": 16
+  },
+  "total_count": 16,
+  "actions_caches": [
+    {
+      "id": 1001,
+      "ref": "refs/heads/main",
+      "key": "pnpm-store-linux-a1b2c3d4e5f6a7b8",
+      "version": "11111111111111111111111111111111",
+      "created_at": "2026-03-10T10:00:00Z",
+      "last_accessed_at": "2026-03-15T11:00:00Z",
+      "size_in_bytes": 1384120320
+    },
+    {
+      "id": 1002,
+      "ref": "refs/heads/main",
+      "key": "cargo-target-linux-9f8e7d6c5b4a3210",
+      "version": "22222222222222222222222222222222",
+      "created_at": "2026-03-12T12:00:00Z",
+      "last_accessed_at": "2026-03-12T12:00:00Z",
+      "size_in_bytes": 775946240
+    },
+    {
+      "id": 1003,
+      "ref": "refs/heads/master",
+      "key": "turbo-linux-1234567890abcdef",
+      "version": "33333333333333333333333333333333",
+      "created_at": "2026-03-11T12:00:00Z",
+      "last_accessed_at": "2026-03-11T12:00:00Z",
+      "size_in_bytes": 587202560
+    },
+    {
+      "id": 2001,
+      "ref": "refs/pull/412/merge",
+      "key": "nextjs-build-e3b0c44298fc1c14",
+      "version": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "created_at": "2026-03-13T00:00:00Z",
+      "last_accessed_at": "2026-03-13T00:00:00Z",
+      "size_in_bytes": 734003200
+    },
+    {
+      "id": 2002,
+      "ref": "refs/pull/415/merge",
+      "key": "nextjs-build-7c4a8d09ca3762af",
+      "version": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "created_at": "2026-03-13T08:00:00Z",
+      "last_accessed_at": "2026-03-13T08:00:00Z",
+      "size_in_bytes": 754974720
+    },
+    {
+      "id": 2003,
+      "ref": "refs/pull/418/merge",
+      "key": "nextjs-build-f1d2d2f924e986ac",
+      "version": "cccccccccccccccccccccccccccccccc",
+      "created_at": "2026-03-13T16:00:00Z",
+      "last_accessed_at": "2026-03-13T16:00:00Z",
+      "size_in_bytes": 744488960
+    },
+    {
+      "id": 2004,
+      "ref": "refs/pull/420/merge",
+      "key": "nextjs-build-4e1243bd22c66e76",
+      "version": "dddddddddddddddddddddddddddddddd",
+      "created_at": "2026-03-14T00:00:00Z",
+      "last_accessed_at": "2026-03-14T00:00:00Z",
+      "size_in_bytes": 765460480
+    },
+    {
+      "id": 2005,
+      "ref": "refs/pull/422/merge",
+      "key": "nextjs-build-b7a9c1e2d3f40516",
+      "version": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "created_at": "2026-03-14T08:00:00Z",
+      "last_accessed_at": "2026-03-14T08:00:00Z",
+      "size_in_bytes": 723517440
+    },
+    {
+      "id": 2006,
+      "ref": "refs/pull/425/merge",
+      "key": "nextjs-build-c9a8b7d6e5f43210",
+      "version": "ffffffffffffffffffffffffffffffff",
+      "created_at": "2026-03-15T09:00:00Z",
+      "last_accessed_at": "2026-03-15T09:00:00Z",
+      "size_in_bytes": 749731840
+    },
+    {
+      "id": 3001,
+      "ref": "refs/pull/410/merge",
+      "key": "docker-layer-2026-03-10-run-104210",
+      "version": "44444444444444444444444444444444",
+      "created_at": "2026-03-10T12:00:00Z",
+      "last_accessed_at": "2026-03-10T12:00:00Z",
+      "size_in_bytes": 398458880
+    },
+    {
+      "id": 3002,
+      "ref": "refs/pull/411/merge",
+      "key": "docker-layer-2026-03-11-run-104355",
+      "version": "55555555555555555555555555555555",
+      "created_at": "2026-03-11T12:00:00Z",
+      "last_accessed_at": "2026-03-11T12:00:00Z",
+      "size_in_bytes": 408944640
+    },
+    {
+      "id": 3003,
+      "ref": "refs/pull/414/merge",
+      "key": "docker-layer-2026-03-12-run-104512",
+      "version": "66666666666666666666666666666666",
+      "created_at": "2026-03-12T12:00:00Z",
+      "last_accessed_at": "2026-03-12T12:00:00Z",
+      "size_in_bytes": 393216000
+    },
+    {
+      "id": 3004,
+      "ref": "refs/heads/feat/billing-v2",
+      "key": "docker-layer-2026-03-13-run-104701",
+      "version": "77777777777777777777777777777777",
+      "created_at": "2026-03-13T12:00:00Z",
+      "last_accessed_at": "2026-03-13T12:00:00Z",
+      "size_in_bytes": 429916160
+    },
+    {
+      "id": 3005,
+      "ref": "refs/heads/feat/auth-refresh",
+      "key": "docker-layer-2026-03-14-run-104888",
+      "version": "88888888888888888888888888888888",
+      "created_at": "2026-03-14T06:00:00Z",
+      "last_accessed_at": "2026-03-14T06:00:00Z",
+      "size_in_bytes": 403701760
+    },
+    {
+      "id": 4001,
+      "ref": "refs/pull/419/merge",
+      "key": "playwright-550e8400-e29b-41d4-a716-446655440000",
+      "version": "99999999999999999999999999999999",
+      "created_at": "2026-03-13T20:00:00Z",
+      "last_accessed_at": "2026-03-13T20:00:00Z",
+      "size_in_bytes": 325058560
+    },
+    {
+      "id": 4002,
+      "ref": "refs/heads/feat/dashboard",
+      "key": "pnpm-store-linux-a1b2c3d4e5f6a7b8",
+      "version": "10101010101010101010101010101010",
+      "created_at": "2026-03-13T20:00:00Z",
+      "last_accessed_at": "2026-03-15T08:00:00Z",
+      "size_in_bytes": 256901120
+    }
+  ]
+}

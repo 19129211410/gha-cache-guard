@@ -1,0 +1,55 @@
+{
+  "name": "gha-cache-guard",
+  "version": "0.1.0",
+  "description": "Zero-dependency CLI and GitHub Action for GitHub Actions 10 GB cache observability, key-explosion diagnostics, zombie cache detection, LRU eviction risk scoring, and protected-branch-safe pruning.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "gha-cache-guard": "./bin/gha-cache-guard.mjs"
+  },
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "types/",
+    "action.yml",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "smoke": "node ./bin/gha-cache-guard.mjs --fixture ./tests/fixtures/sample-caches.json --format text"
+  },
+  "keywords": [
+    "github-actions",
+    "cache",
+    "ci",
+    "devops",
+    "lru",
+    "observability",
+    "prune",
+    "cli",
+    "github-action",
+    "zero-dependency"
+  ],
+  "author": "Hao",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/19129211410/gha-cache-guard.git"
+  },
+  "homepage": "https://github.com/19129211410/gha-cache-guard#readme",
+  "bugs": {
+    "url": "https://github.com/19129211410/gha-cache-guard/issues"
+  }
+}
